@@ -1,0 +1,65 @@
+# MoneyRadar M0 配置文件
+# 配置 / 采集逻辑 / 数据存储三者相互独立：改动本文件不需要改代码。
+
+[general]
+# 采集器只声明用途，不伪装成浏览器
+user_agent = "MoneyRadar/0.1 (M0 feasibility collector)"
+timeout_seconds = 25
+max_retries = 3
+backoff_seconds = 1.5
+# 同一域名两次请求之间的最小间隔（秒），做低频采集
+rate_limit_seconds = 2.0
+output_dir = "data"
+database_path = "data/moneyradar.db"
+
+[network]
+# 部分国内网络环境对 v2ex.com 的 DNS 解析被污染（解析到无关 IP）。
+# 这里通过 DoH(DNS over HTTPS) 获取真实 A 记录，再在连接阶段固定该 IP，
+# 同时保留原始 Host/SNI —— 只修 DNS 可达性，不触碰任何登录/验证码/反爬机制。
+doh_enabled = true
+doh_resolvers = ["https://dns.alidns.com/resolve", "https://cloudflare-dns.com/dns-query"]
+doh_hosts = ["www.v2ex.com"]
+
+# ---------------------------------------------------------------- V2EX
+[source.v2ex]
+enabled = true
+base_url = "https://www.v2ex.com"
+# 官方 Atom 订阅（每个节点 50 条，含正文与发布时间）
+feed_template = "https://www.v2ex.com/feed/{node}.xml"
+# 官方公开 JSON API（v1，无需鉴权；feed 不可用时的备选，每节点 10 条）
+api_template = "https://www.v2ex.com/api/topics/show.json?node_name={node}"
+nodes = ["jobs", "remote", "outsourcing", "programmer"]
+max_items_per_node = 50
+
+# ------------------------------------------------------------- 电鸭社区
+[source.eleduck]
+enabled = true
+# 官网首页提供的官方 RSS
+feed_url = "https://eleduck.com/feed/latest.xml"
+max_items = 50
+# 帖子详情页目前会跳转到验证码页（阿里云滑块），默认不抓详情，避免绕��验证码
+fetch_detail = false
+
+# --------------------------------------------------------------- 猿急送
+[source.yuanjisong]
+enabled = true
+# 列表页翻页规则：/job/allcity/page2、/job/allcity/page3 ...
+list_url_template = "https://www.yuanjisong.com/job/allcity/page{page}"
+detail_url_template = "https://www.yuanjisong.com/job/{id}"
+max_pages = 3
+# 详情页含「项目总价 / 预估工时 / 需求版本发布时间」，默认抓取
+fetch_detail = true
+max_detail_fetches = 60
+
+# --------------------------------------------------------------- 无界岛
+[source.wujiedao]
+# M0.1：停止域名调查，按要求标记为 disabled。
+# 原因：公开检索（Google/DDG/Brave 不可达，Baidu 走安全验证，Quark 无相关结果）
+# 与 DoH A 记录逐项核查均未能定位「无界岛」的付费任务站点，故不采集、不编造。
+# 若日后确认站点地址，把 base_url 填好并把 enabled 改为 true 即可启用。
+enabled = false
+base_url = ""
+feed_candidates = ["/feed/latest.xml", "/rss.xml", "/feed.xml", "/atom.xml", "/rss"]
+list_path = "/"
+item_selector = "a[href*='/posts/'], a[href*='/task/'], a[href*='/jobs/'], a[href*='/post/']"
+max_items = 50

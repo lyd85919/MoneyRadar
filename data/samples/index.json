@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-30T08:47:04+00:00",
+  "database": "/home/dan/AI-Workspace/MoneyRadar/data/moneyradar.db",
+  "per_source_limit": 10,
+  "sanitized_fields": [
+    "title",
+    "description",
+    "budget_raw"
+  ],
+  "sanitization_rules": [
+    "邮箱（含 base64 编码邮箱）",
+    "中国大陆手机号",
+    "QQ / 微信账号",
+    "连续 11 位以上数字"
+  ],
+  "sources": {
+    "eleduck": {
+      "total_in_db": 28,
+      "sampled": 10,
+      "file": "eleduck.json"
+    },
+    "v2ex": {
+      "total_in_db": 205,
+      "sampled": 10,
+      "file": "v2ex.json"
+    },
+    "yuanjisong": {
+      "total_in_db": 61,
+      "sampled": 10,
+      "file": "yuanjisong.json"
+    }
+  }
+}

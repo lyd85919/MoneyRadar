@@ -1,0 +1,50 @@
+# MoneyRadar M0 单元测试结果
+# 生成时间(UTC): 2026-11-30T08:47:44Z
+# Python: Python 3.14.8
+# 命令: .venv/bin/python -m unittest discover -s tests -v
+
+test_currency_symbol (test_moneyradar.TestBudget.test_currency_symbol) ... ok
+test_labeled_yuan (test_moneyradar.TestBudget.test_labeled_yuan) ... ok
+test_no_budget_is_none (test_moneyradar.TestBudget.test_no_budget_is_none) ... ok
+test_range_k (test_moneyradar.TestBudget.test_range_k) ... ok
+test_range_wan (test_moneyradar.TestBudget.test_range_wan) ... ok
+test_single_value_k (test_moneyradar.TestBudget.test_single_value_k) ... ok
+test_ambiguous_budget_is_unknown (test_moneyradar.TestBudgetType.test_ambiguous_budget_is_unknown)
+「预算 8-12万」无法判断是项目总价还是月薪 -> 未知，不推断。 ... ok
+test_daily_rate (test_moneyradar.TestBudgetType.test_daily_rate) ... ok
+test_daily_rate_spaced_slash (test_moneyradar.TestBudgetType.test_daily_rate_spaced_slash)
+`/ 天`（斜杠两侧带空格）也必须识别为日薪。 ... ok
+test_foreign_currency_not_compared (test_moneyradar.TestBudgetType.test_foreign_currency_not_compared) ... ok
+test_implausible_monthly_downgraded (test_moneyradar.TestBudgetType.test_implausible_monthly_downgraded)
+300 万/月不可能是月薪，降级为未知，避免污染月薪均值。 ... ok
+test_monthly_from_explicit_label (test_moneyradar.TestBudgetType.test_monthly_from_explicit_label) ... ok
+test_monthly_from_k_unit (test_moneyradar.TestBudgetType.test_monthly_from_k_unit) ... ok
+test_no_budget (test_moneyradar.TestBudgetType.test_no_budget) ... ok
+test_project_total (test_moneyradar.TestBudgetType.test_project_total) ... ok
+test_yearly_with_period_marker (test_moneyradar.TestBudgetType.test_yearly_with_period_marker) ... ok
+test_discussion (test_moneyradar.TestClassify.test_discussion) ... ok
+test_outsourcing (test_moneyradar.TestClassify.test_outsourcing) ... ok
+test_recruitment (test_moneyradar.TestClassify.test_recruitment) ... ok
+test_tags (test_moneyradar.TestClassify.test_tags) ... ok
+test_cross_source_not_deduplicated (test_moneyradar.TestDedup.test_cross_source_not_deduplicated) ... ok
+test_same_content_different_id_is_duplicate (test_moneyradar.TestDedup.test_same_content_different_id_is_duplicate) ... ok
+test_same_key_is_duplicate (test_moneyradar.TestDedup.test_same_key_is_duplicate) ... ok
+test_defaults_are_unknown_not_inferred (test_moneyradar.TestModel.test_defaults_are_unknown_not_inferred) ... ok
+test_published_at_normalized_to_utc (test_moneyradar.TestModel.test_published_at_normalized_to_utc) ... ok
+test_record_has_exactly_spec_fields (test_moneyradar.TestModel.test_record_has_exactly_spec_fields) ... ok
+test_atom (test_moneyradar.TestRss.test_atom) ... ok
+test_invalid_xml (test_moneyradar.TestRss.test_invalid_xml) ... ok
+test_rss_2 (test_moneyradar.TestRss.test_rss_2) ... ok
+test_export_contains_m01_fields (test_moneyradar.TestStorage.test_export_contains_m01_fields) ... ok
+test_first_insert_then_update (test_moneyradar.TestStorage.test_first_insert_then_update) ... ok
+test_new_item_between_runs_counts_as_insert (test_moneyradar.TestStorage.test_new_item_between_runs_counts_as_insert) ... ok
+test_stats_splits_three_kinds (test_moneyradar.TestStorage.test_stats_splits_three_kinds) ... ok
+test_update_actually_writes_new_values (test_moneyradar.TestStorage.test_update_actually_writes_new_values)
+回归：UPDATE 参数错位曾导致旧记录从未真正更新。 ... ok
+test_absolute_url (test_moneyradar.TestTextUtil.test_absolute_url) ... ok
+test_strip_html (test_moneyradar.TestTextUtil.test_strip_html) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.093s
+
+OK

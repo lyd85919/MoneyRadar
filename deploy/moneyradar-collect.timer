@@ -1,0 +1,12 @@
+[Unit]
+Description=MoneyRadar 每天 09:20（Asia/Shanghai）采集一次
+
+[Timer]
+# 显式锁定时区：无论主机时区如何配置，都按北京时间每日 09:20 触发
+OnCalendar=*-*-* 09:20:00 Asia/Shanghai
+RandomizedDelaySec=15min
+Persistent=true
+Unit=moneyradar-collect.service
+
+[Install]
+WantedBy=timers.target

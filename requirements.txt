@@ -1,0 +1,4 @@
+# MoneyRadar M0 运行依赖
+# 仅使用通用第三方库，不依赖任何大模型 / 桌面环境专属组件
+requests>=2.31,<3
+beautifulsoup4>=4.12,<5

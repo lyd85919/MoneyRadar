@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moneyradar"
+version = "0.1.0"
+description = "MoneyRadar M0 - 国内付费任务平台数据采集可行性验证"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31,<3",
+    "beautifulsoup4>=4.12,<5",
+]
+
+[project.scripts]
+moneyradar = "moneyradar.cli:main"
+
+[tool.setuptools]
+packages = ["moneyradar", "moneyradar.adapters"]

@@ -1,0 +1,208 @@
+[
+  {
+    "source": "yuanjisong",
+    "source_id": "160535",
+    "title": "英语阅读馆借阅听读小程序开发",
+    "description": "需求：定制微信小程序，对标 MegaWords 日积月累阅读系统小程序（音频听读 + Quiz 排名）\r\n核心功能：\r\n1. 线上借阅还书：学员可以在线选书、展示每本书借阅剩余时间，逾期提醒。\r\n2. 扫码/输入书名或书封面听音频：点Read即可听该书对应音频；一书一码，音频与书目绑定，馆方按书目上传并维护音频。\r\n3. 听读记录：自动记录孩子每本书的听书时长、阅读字数。\r\n4. Quiz 与排名：听完音频可点做测评Quiz，答题后有结果按成绩/阅读字数据在学员中排名，记录并展示孩子排名。\r\n5. \r\n6. 基础管理：学员账号、家长端、阅读打卡、阅读字数统计、书目库管理。\r\n7. 核心预留：支",
+    "budget_min": 3000.0,
+    "budget_max": 3000.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 3000 元",
+    "published_at": "2026-11-30T00:04:11+00:00",
+    "url": "https://www.yuanjisong.com/job/160535",
+    "tags": [
+      "时间制 全国远程",
+      "工时：6 天",
+      "小程序",
+      "UI"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160534",
+    "title": "小程序开发",
+    "description": "一、项目背景\r\n计划开发一款微信小程序，用于 XX 业务场景，已有产品原型和 UI 设计稿。\n二、需要开发的功能\r\n1. 用户授权登录\r\n2. 核心业务页面 X 个\r\n3. 微信支付、分享、订阅消息\r\n4. 后台接口对接\n三、技术要求\r\n• 原生小程序 或 Taro / uni-app\r\n• 微信支付接入经验\r\n• 后端接口对接\n四、交付时间与合作方式\r\n预计 15-25 天完成，远程开发，分阶段验收。",
+    "budget_min": 7200.0,
+    "budget_max": 7200.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 7200 元",
+    "published_at": "2026-11-29T20:17:33+00:00",
+    "url": "https://www.yuanjisong.com/job/160534",
+    "tags": [
+      "项目制 全国远程",
+      "工时：8 天",
+      "小程序",
+      "后端",
+      "UI"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160533",
+    "title": "北京优先，远程+定期见面",
+    "description": "统一产品开发需求（社媒营销+AI智能客服）\n一、项目概况\r\n一句话：把两套已定稿的产品需求（社媒营销客户后台、AI智能客服）合并开发为一个多产品SaaS平台\r\n产品做什么\r\n社媒营销：AI批量生产图文与视频→一键发布到客户的抖音、小红书多账号→追踪关键词排名与流量→回收线索。含工作台、知识库、素材库、智选、智图、智剪、AI数字人、AI爆款、内容库、发布中心、互动管理、数据分析、设置共14个模块。\r\nAI智能客服：7×24小时接待官网与抖音/小红书私信评论→依企业知识库与销冠话术应答→渐进留资→意向打分与线索提取→转人工→AI电话/短信激活。含官网对话挂件、多渠道接入、高潜触达、线索管理、",
+    "budget_min": 48000.0,
+    "budget_max": 48000.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 48000 元",
+    "published_at": "2026-11-29T12:48:31+00:00",
+    "url": "https://www.yuanjisong.com/job/160533",
+    "tags": [
+      "项目制 远程+定期见面",
+      "工时：60 天",
+      "AI",
+      "数据分析",
+      "SaaS"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160532",
+    "title": "accessibility(百度背景优先)",
+    "description": "Party B will provide the following services to support Party A’s compliance with applicable website accessibility laws. These include the Americans with Disabilities Act (ADA) and California’s Unruh Civil Rights Act.\nTest representative website pages selected by both parties on desktop and mobile",
+    "budget_min": 1000.0,
+    "budget_max": 1000.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 1000 元",
+    "published_at": "2026-11-28T14:20:18+00:00",
+    "url": "https://www.yuanjisong.com/job/160532",
+    "tags": [
+      "项目制 全国远程",
+      "工时：1 天"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160531",
+    "title": "煤矿视频事件记录系统/（钻尺验收系统）",
+    "description": "一、项目背景\r\n目前有一个官网/业务系统需要重构（或全新开发），已有产品原型和 UI 设计稿，需要工程师负责前端 + 后端联调。\n二、需要开发的功能\r\n1. 首页、产品页、案例展示\r\n2. 后台管理系统（内容/权限）\r\n3. 表单提交、数据统计\r\n4. 响应式适配 PC/移动端\n三、技术要求\r\n• 前端：Vue 3 / React 均可\r\n• 后端：Node.js / PHP / Java\r\n• 数据库：MySQL\n四、交付时间与合作方式\r\n预计 20-30 天完成，远程开发，每周同步进度。",
+    "budget_min": 3000.0,
+    "budget_max": 3000.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 3000 元",
+    "published_at": "2026-11-28T11:31:52+00:00",
+    "url": "https://www.yuanjisong.com/job/160531",
+    "tags": [
+      "项目制 全国远程",
+      "工时：6 天",
+      "Java",
+      "PHP",
+      "Node.js",
+      "Vue",
+      "React",
+      "前端",
+      "后端",
+      "数据库"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160530",
+    "title": "视频号平台账号管理工具",
+    "description": "### 多平台批量账号管理助手开发\n我想开发一款多平台批量账号管理助手，参考下面两款工具：\n- 小 V 猫下载链接 [https://baoteyun.com/vcat](https://baoteyun.com/vcat)\r\n- 菠萝包助手下载链接 [https://www.bolomi.space/](https://www.bolomi.space/)\n目标是**完整实现两款工具的功能，并整合到同一个产品里**。两边都有的功能统一入口，各自独有的功能保留。\n具体功能和操作流程请下载体验两款竞品。项目可以按模块拆分，**只接其中一部分也可以**。有意合作请发一下你能",
+    "budget_min": 3500.0,
+    "budget_max": 3500.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 3500 元",
+    "published_at": "2026-11-28T06:25:50+00:00",
+    "url": "https://www.yuanjisong.com/job/160530",
+    "tags": [
+      "项目制 全国远程",
+      "工时：7 天"
+    ],
+    "task_status": "已关闭",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160529",
+    "title": "PHP 后端开发，tp5+mysql 会点小程序原生前端开发",
+    "description": "现在需要两位工程师去厦门驻场2个月\n要求:,PHP 后端开发，tp5+mysql 会点小程序原生前端开发。\n厦门的优先！可做的直接联系客服。",
+    "budget_min": 60000.0,
+    "budget_max": 60000.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 60000 元",
+    "published_at": "2026-11-27T09:03:18+00:00",
+    "url": "https://www.yuanjisong.com/job/160529",
+    "tags": [
+      "时间制 驻场",
+      "工时：60 天",
+      "PHP",
+      "小程序",
+      "前端",
+      "后端",
+      "MySQL"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160528",
+    "title": "AI Agent 技能（Skill）编写与本地调试",
+    "description": "一、项目背景/现状\r\n我这边已有可正常运行的 AI Agent 环境（Claude Code 或同类），模型接入、\r\n工具调用、文件读写权限都已配好，环境不需要你从零搭建。\r\n当前问题是：我自己写的 Skill 效果不稳定——触发条件不准、失败时不报错、\r\n换个场景就失效。我不需要做 Agent，只需要有人帮我把 Skill 层写好并调通。\n二、需要开发的功能\r\n1. 编写或优化 2-3 个 Skill：SKILL.md（含触发条件、执行步骤、工具调用、\r\n 失败分支）+ 配套可运行脚本；\r\n2. 每个 Skill 配一组测试用例：2 个正常输入 + 2 个异常输入；\r\n3. 交付一",
+    "budget_min": 500.0,
+    "budget_max": 500.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 500 元",
+    "published_at": "2026-11-27T04:50:56+00:00",
+    "url": "https://www.yuanjisong.com/job/160528",
+    "tags": [
+      "时间制 远程+定期见面",
+      "工时：1 天",
+      "AI",
+      "测试"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160527",
+    "title": "Data MatrixAI 数据中台搭建",
+    "description": "1.已经用AI开发好运行包\r\n2.你需要帮我做逻辑校验，代码校验，上线部署，大模型对接\r\n3.同时帮我梳理AI开发的全流程，形成一个全流程的开发工作流\r\n4.同时我们也还有其他AI开发的项目需要落地",
+    "budget_min": 5000.0,
+    "budget_max": 5000.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 5000 元",
+    "published_at": "2026-11-27T04:07:50+00:00",
+    "url": "https://www.yuanjisong.com/job/160527",
+    "tags": [
+      "项目制 全国远程",
+      "工时：10 天",
+      "大模型",
+      "AI"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  },
+  {
+    "source": "yuanjisong",
+    "source_id": "160526",
+    "title": "在线申报 + 双盲评审系统",
+    "description": "一、项目背景\r\n大赛申报评审平台全新开发，已有完整业务需求文档，工程师负责前后端联调，全部功能一个月内上线。\r\n 二、需要开发的功能\r\n1. 大赛门户报名端：在线报名、多轮材料上传、版本留存、状态查询、通知提醒\r\n2. 专家评审端：双盲脱敏评审、可配置评分表打分、评语提交、评分锁定\r\n3. 组委会后台：报名审核、专家分配、赛事阶段配置、评分异常预警、成绩汇总、批量导出、审计日志\r\n4. 多角色权限隔离（参赛、评审、仲裁、组委会、系统管理员）\r\n5. 文件能力：PDF 预览、视频在线播放、断点续传、截止后自动锁文件\r\n6. 响应式适配 PC / 移动端\r\n7.决赛现场打分模块（手机 / 平板 /",
+    "budget_min": 500.0,
+    "budget_max": 500.0,
+    "budget_type": "项目总价",
+    "budget_raw": "项目总价 500 元",
+    "published_at": "2026-11-27T03:11:53+00:00",
+    "url": "https://www.yuanjisong.com/job/160526",
+    "tags": [
+      "项目制 全国远程",
+      "工时：1 天",
+      "后端"
+    ],
+    "task_status": "可承接",
+    "collected_at": "2026-11-30T08:15:36+00:00"
+  }
+]

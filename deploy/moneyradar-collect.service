@@ -1,0 +1,16 @@
+[Unit]
+Description=MoneyRadar 每日低频采集（一次性任务，不调用大模型）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/dan/AI-Workspace/MoneyRadar
+ExecStart=/home/dan/AI-Workspace/MoneyRadar/scripts/run_daily.sh
+TimeoutStartSec=900
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/dan/AI-Workspace/MoneyRadar

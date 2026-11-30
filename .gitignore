@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------- Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --------------------------------------------------- 凭证 / Cookie / 密钥
+# 采集器不需要也不应保存任何登录态；以下模式一律不提交
+*.cookie
+*cookies*
+cookies.txt
+*_cookie*.txt
+*.session
+*.token
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+secrets.*
+credentials.*
+
+# ------------------------------------------------------- 运行期数据库
+data/moneyradar.db
+data/moneyradar.db-journal
+data/moneyradar.db-wal
+data/moneyradar.db-shm
+
+# ------------------------------------------------- 原始采集数据与日志
+data/collected/
+data/runs/
+data/logs/
+*.log
+
+# ------------------------------------------------------------ 其他
+.DS_Store
+Thumbs.db
+*.swp
+
+# 注意：data/samples/ 是脱敏后的样本，需要提交进仓库，故不在此忽略。

@@ -1,0 +1,184 @@
+[
+  {
+    "source": "eleduck",
+    "source_id": "2LfWW9",
+    "title": "能稳定使用Claude 一年多了",
+    "description": "稳定使用Claude 一年多了 被封过号 后面又解决了被封号的问题 一口气注册了 四五个号 不知道给谁用",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-30T02:59:47+00:00",
+    "url": "https://eleduck.com/posts/2LfWW9",
+    "tags": [],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "kRfZZk",
+    "title": "如何安稳度过二十几岁焦虑迷茫的“Odyssey”时期",
+    "description": "一个快毕业大学生的迷茫：到底哪条路能养活自己？ 本人目前大四，外语专业，人在国外。 学了几年外语，发现自己最擅长的语言可能是中文；做了一段时间外贸，客户没开发几个，倒是把自己的抗压能力开发出来了。 最近开始折腾 AI 应用、工作流自动化，也做过 AI 自动剪辑项目。虽然不是科班出身，但还挺享受从零到一解决实际问题的过程。 目前的状态大概是： 做外贸，供应链有了，客户没有。 找工作，远程的想要技术大",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-30T02:20:47+00:00",
+    "url": "https://eleduck.com/posts/kRfZZk",
+    "tags": [
+      "AI"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "laf55v",
+    "title": "独立开发 8 个月止损复盘：把 1,270 篇 Shopify 站无损迁 Cloudflare（$27→$0）+ 14 个线上容器零停机搬家",
+    "description": "大家好，我是一名有 13 年后端与全栈开发经验的老兵（主要技术栈 Go / TypeScript / Next.js / Docker / Shopify 生态）。过去 8 个月全职做了独立开发与 Shopify 商业应用，踩了不少坑，最近刚完成一次彻底的架构止损与基础设施降本，把实操过程和踩过的 3 个真坑分享给社区里做独立站和出海 SaaS 的朋友。 一、背景：为什么做这次“大瘦身”？ 前几个",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-30T01:42:32+00:00",
+    "url": "https://eleduck.com/posts/laf55v",
+    "tags": [
+      "Go",
+      "TypeScript",
+      "后端",
+      "全栈",
+      "SaaS"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "njfDD3",
+    "title": "看到一个把 Agent 改代码接进进销存系统的项目",
+    "description": "昨天线下聊天，遇到一位做进销存管理系统的朋友。他现场给我看了自己的项目。 客户提出修改需求后，项目里内置的 Agent 会改代码。改完有两个选择：允许部署，或者打回去继续修改。客户入口看起来像是放在企微里，但这个细节我没有确认。 翻了下使用记录，客户改得还挺勤快。需求大多不复杂，也比较明确，比如调整 UI、修改数据录入和管理流程。 以前聊 Agent 改代码，常常默认是开发者坐在编辑器里用。这个项",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-30T00:19:35+00:00",
+    "url": "https://eleduck.com/posts/njfDD3",
+    "tags": [
+      "项目外包",
+      "UI"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "XNfOOy",
+    "title": "刷了20场淘宝直播，我看到了什么数字人？",
+    "description": "今天和一位接触电商客户的朋友聊到数字人，又自己刷了约20场淘宝直播，其中2场标注「使用AI合成技术」。 货架电商（淘宝、京东）的店铺页，数字人可以像导购一样展示商品、回答简单问题。我刷到的两场淘宝直播，数字人按顺序介绍商品；评论区有人提问时，AI助手用文字回复，视频继续播放。 内容电商（抖音、快手）更依赖主播的即时表现和互动。我的感受是，数字人适合重复展示和基础答疑；需要及时回应、建立信任的直播，",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-29T23:59:03+00:00",
+    "url": "https://eleduck.com/posts/XNfOOy",
+    "tags": [
+      "AI",
+      "直播"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "N0fnnj",
+    "title": "硬件产品的配套客户端：andriod/ios开发需求梳理",
+    "description": "硬件产品的配套客户端：andriod/ios开发需求梳理 朋友有技术需求想找我合伙，纠结要不要做、怎么做，想找经验丰富的程序前辈请教，帮忙梳理技术架构方案、测试方案等，成都线下面谈最好",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-29T16:27:05+00:00",
+    "url": "https://eleduck.com/posts/N0fnnj",
+    "tags": [
+      "项目外包",
+      "iOS",
+      "客户端",
+      "测试"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "yGf553",
+    "title": "现在有哪些证书是企业比较认可的呢",
+    "description": "想要转行，不想上夜班了，感觉太累了，考公这种千军万马过独木桥的我还是算了....想请教各大网友们，有什么证书是目前企业认可的",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-29T13:41:56+00:00",
+    "url": "https://eleduck.com/posts/yGf553",
+    "tags": [],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "W9fxx2",
+    "title": "【晒作品】用 Java 17 + Vue 3 打磨了一套多法人薪酬管理系统（薪生福），附全链路演示截图与架构复盘",
+    "description": "电鸭的各位朋友好 👋 平时社区里常见出海 SaaS、AI 工具和小而美的应用，今天来晒一个偏「硬核 B 端」的作品——薪生福（多法人薪酬管理系统）。 先上几张跑完真实演示数据（上海 / 苏州 / 深圳 3 家法人主体、24 名虚拟员工、完整月度算薪到集团合并报表）后的界面实拍： [图片] [图片] [图片] 一、为什么做这么重的一个垂直系统？ 接触过不少 50~500 人的成长型企业，一旦业务跨城",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-29T13:12:01+00:00",
+    "url": "https://eleduck.com/posts/W9fxx2",
+    "tags": [
+      "Java",
+      "Vue",
+      "AI",
+      "SaaS",
+      "UE"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "Vvfaal",
+    "title": "【志愿者发布】科研AI团队招募｜全职远程·新媒体与市场",
+    "description": "⚠️ ⚠️⚠️ 此信息是社区志愿者的友情搜集发布，旨在帮助大家看到更多的工作机会。 联系时请如实向招聘方说明是在“电鸭社区”看到的，尊重志愿者为此付出的时间； 互联网信息鱼龙混杂，志愿者已按经验尽力作出筛选；但无法100%保证每个职位信息的真实性、实效性并承担相应责任，需要大家自行识别判断，谢谢理解：） 如果沟通后觉得职位已过期或者有问题，也欢迎点击“举报”；我们核实后会退还并额外",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-29T13:02:15+00:00",
+    "url": "https://eleduck.com/posts/Vvfaal",
+    "tags": [
+      "招聘岗位",
+      "AI"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  },
+  {
+    "source": "eleduck",
+    "source_id": "ZXfBBb",
+    "title": "轻量 Python 跨端自动化工具实战踩坑：macOS Vision OCR、ADB 联动与无头 Chrome A4 排版",
+    "description": "最近在做一个轻量级本地跨端自动化小工具（macOS 桌面控制 + Android 真机联动 + 自动化文档导出），全程尽量避免引入臃肿依赖，用 Python 串联系统原生能力跑通了整套链路。整理几个实际调试中踩到的典型坑，供同样做小工具开发的同学参考： 1. 用 macOS 原生 Vision 框架替代重型 OCR 依赖 早期尝试打包第三方 OCR 模型时体积和冷启动开销都偏大。后来改为在 mac",
+    "budget_min": null,
+    "budget_max": null,
+    "budget_type": "未知",
+    "budget_raw": null,
+    "published_at": "2026-11-29T09:13:43+00:00",
+    "url": "https://eleduck.com/posts/ZXfBBb",
+    "tags": [
+      "项目外包",
+      "Python",
+      "Android"
+    ],
+    "task_status": "未知",
+    "collected_at": "2026-11-30T08:15:27+00:00"
+  }
+]
