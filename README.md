@@ -9,7 +9,7 @@
 - 已接入来源：V2EX、电鸭社区、猿急送
 - 已停用来源：无界岛（`enabled = false`，公开检索无法定位站点，详见
   [docs/M0-Report.md](docs/M0-Report.md)）
-- 单元测试：47 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
+- 单元测试：58 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
 - 定时采集：systemd user timer，每日 09:20（Asia/Shanghai）
 
 **范围外**：前端、AI 分析、自动投标、付费 API、绕过验证码/登录墙。
@@ -157,6 +157,7 @@ journalctl --user -u moneyradar-collect.service -n 50
 - `Persistent=true`：关机错过会补跑
 - `loginctl enable-linger`：已开启，注销后仍执行
 - 每次运行日志：`data/runs/collect_<UTC>.log`，索引：`data/runs/history.tsv`
+- 每天自动生成日报：`data/runs/digest-latest.md`（最近 1 天，最多 60 条）
 
 ## 合规边界
 

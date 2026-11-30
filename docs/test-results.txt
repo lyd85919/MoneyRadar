@@ -1,8 +1,21 @@
 # MoneyRadar 单元测试结果
-# 生成时间(UTC): 2026-11-30T13:51:15Z
+# 生成时间(UTC): 2026-11-30T15:29:46Z
 # Python: Python 3.14.8
 # 命令: .venv/bin/python -m unittest discover -s tests -v
 
+test_layout_change_yields_zero (test_fixtures.TestEleduckFixture.test_layout_change_yields_zero) ... ok
+test_parses_items (test_fixtures.TestEleduckFixture.test_parses_items) ... ok
+test_fields (test_fixtures.TestV2exFixture.test_fields) ... ok
+test_layout_change_yields_zero (test_fixtures.TestV2exFixture.test_layout_change_yields_zero) ... ok
+test_parses_entries (test_fixtures.TestV2exFixture.test_parses_entries) ... ok
+test_budget_and_type (test_fixtures.TestYuanjisongFixture.test_budget_and_type) ... ok
+test_detail_enriched (test_fixtures.TestYuanjisongFixture.test_detail_enriched) ... ok
+test_known_ids_skip_detail_fetch (test_fixtures.TestYuanjisongFixture.test_known_ids_skip_detail_fetch)
+已入库的任务不应再抓详情页（请求数应只有列表页）。 ... ok
+test_layout_change_yields_zero (test_fixtures.TestYuanjisongFixture.test_layout_change_yields_zero)
+选择器失效时返回 0 条，供上层告警。 ... ok
+test_parses_cards (test_fixtures.TestYuanjisongFixture.test_parses_cards) ... ok
+test_status_from_apply_button (test_fixtures.TestYuanjisongFixture.test_status_from_apply_button) ... ok
 test_currency_symbol (test_moneyradar.TestBudget.test_currency_symbol) ... ok
 test_labeled_yuan (test_moneyradar.TestBudget.test_labeled_yuan) ... ok
 test_no_budget_is_none (test_moneyradar.TestBudget.test_no_budget_is_none) ... ok
@@ -56,6 +69,6 @@ test_absolute_url (test_moneyradar.TestTextUtil.test_absolute_url) ... ok
 test_strip_html (test_moneyradar.TestTextUtil.test_strip_html) ... ok
 
 ----------------------------------------------------------------------
-Ran 47 tests in 0.060s
+Ran 58 tests in 0.390s
 
 OK

@@ -24,6 +24,11 @@ run() {
     echo "python: $("$PY" --version 2>&1)"
     echo "--- collect ---"
     "$PY" -m moneyradar collect
+    echo "--- digest ---"
+    digest_out="$RUNS_DIR/digest_${stamp}.md"
+    "$PY" -m moneyradar digest --days 1 --limit 60 --out "$digest_out"
+    cp -f "$digest_out" "$RUNS_DIR/digest-latest.md"
+    echo "日报已更新：$RUNS_DIR/digest-latest.md"
     echo "--- stats ---"
     "$PY" -m moneyradar stats --days 7
 }
