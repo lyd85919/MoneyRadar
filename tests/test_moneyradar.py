@@ -301,5 +301,141 @@ class TestStorage(unittest.TestCase):
         self.assertEqual(stats["task_kinds"]["discussion"], 1)
 
 
+class TestEvents(unittest.TestCase):
+    """M1：变更追踪（新增 / 状态 / 预算 / 标题）。"""
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+
+        from moneyradar.storage import Storage
+
+        self._tmp = tempfile.TemporaryDirectory()
+        self.storage = Storage(Path(self._tmp.name) / "t.db")
+
+    def tearDown(self):
+        self.storage.close()
+        self._tmp.cleanup()
+
+    def _task(self, **kwargs):
+        base = dict(
+            source="yuanjisong", source_id="1", title="标题",
+            url="https://www.yuanjisong.com/job/1", description="描述",
+            budget_min=1000.0, budget_max=1000.0, budget_type="项目总价",
+            budget_raw="¥1000", task_status="可承接",
+        )
+        base.update(kwargs)
+        return Task(**base)
+
+    def test_new_event(self):
+        self.storage.upsert([self._task()])
+        events = self.storage.events()
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["event_type"], "new")
+
+    def test_no_event_when_nothing_changed(self):
+        self.storage.upsert([self._task()])
+        self.storage.upsert([self._task()])
+        self.assertEqual(len(self.storage.events()), 1)  # 只有最初的 new
+
+    def test_status_changed_event(self):
+        self.storage.upsert([self._task()])
+        stats = self.storage.upsert([self._task(task_status="已关闭")])
+        self.assertEqual(stats["events"], 1)
+        events = self.storage.events()
+        changed = [e for e in events if e["event_type"] == "status_changed"]
+        self.assertEqual(len(changed), 1)
+        self.assertEqual(changed[0]["old_value"], "可承接")
+        self.assertEqual(changed[0]["new_value"], "已关闭")
+
+    def test_budget_changed_event(self):
+        self.storage.upsert([self._task()])
+        self.storage.upsert([self._task(budget_min=2000.0, budget_max=2000.0, budget_raw="¥2000")])
+        types = [e["event_type"] for e in self.storage.events()]
+        self.assertIn("budget_changed", types)
+
+    def test_title_changed_event(self):
+        self.storage.upsert([self._task()])
+        self.storage.upsert([self._task(title="新标题")])
+        types = [e["event_type"] for e in self.storage.events()]
+        self.assertIn("title_changed", types)
+
+    def test_known_source_ids(self):
+        self.storage.upsert([
+            self._task(source_id="10"),
+            self._task(source_id="11", title="第二条"),
+        ])
+        self.assertEqual(self.storage.known_source_ids("yuanjisong"), {"10", "11"})
+        self.assertEqual(self.storage.known_source_ids("v2ex"), set())
+
+
+class TestDigest(unittest.TestCase):
+    """M1：每日可行动清单。"""
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+
+        from moneyradar.storage import Storage
+
+        self._tmp = tempfile.TemporaryDirectory()
+        self.storage = Storage(Path(self._tmp.name) / "t.db")
+        self.storage.upsert([
+            Task(source="yuanjisong", source_id="1", title="Python 爬虫外包",
+                 url="https://e/1", budget_min=8000.0, budget_max=8000.0,
+                 budget_type="项目总价", budget_raw="¥8000", task_status="可承接",
+                 tags=["Python"], extra={"task_kind": "项目外包"}),
+            Task(source="v2ex", source_id="2", title="Java 后端招聘",
+                 url="https://e/2", budget_min=30000.0, budget_max=40000.0,
+                 budget_type="月薪", budget_raw="30-40K", task_status="未知",
+                 tags=["Java"], extra={"task_kind": "招聘岗位"}),
+            Task(source="yuanjisong", source_id="3", title="已结束的任务",
+                 url="https://e/3", budget_min=1000.0, budget_max=1000.0,
+                 budget_type="项目总价", task_status="已关闭",
+                 extra={"task_kind": "项目外包"}),
+        ])
+
+    def tearDown(self):
+        self.storage.close()
+        self._tmp.cleanup()
+
+    def test_counts_by_status(self):
+        from moneyradar.digest import build_digest
+
+        digest = build_digest(self.storage, days=1)
+        self.assertEqual(digest["counts"]["可承接"], 1)
+        self.assertEqual(digest["counts"]["未知"], 1)
+        self.assertEqual(digest["counts"]["已关闭"], 1)
+        self.assertEqual(digest["total"], 3)
+
+    def test_skill_filter(self):
+        from moneyradar.digest import build_digest
+
+        digest = build_digest(self.storage, days=1, skill="python")
+        self.assertEqual(digest["total"], 1)
+        self.assertEqual(digest["open"][0]["title"], "Python 爬虫外包")
+
+    def test_min_budget_filter(self):
+        from moneyradar.digest import build_digest
+
+        digest = build_digest(self.storage, days=1, min_budget=10000)
+        self.assertEqual(digest["total"], 1)  # 只有月薪 30-40K 那条
+
+    def test_status_filter(self):
+        from moneyradar.digest import build_digest
+
+        digest = build_digest(self.storage, days=1, statuses=["可承接"])
+        self.assertEqual(digest["total"], 1)
+
+    def test_markdown_rendering(self):
+        from moneyradar.digest import build_digest, render_markdown
+
+        text = render_markdown(build_digest(self.storage, days=1))
+        self.assertIn("MoneyRadar 日报", text)
+        self.assertIn("Python 爬虫外包", text)
+        self.assertIn("可承接", text)
+        self.assertIn("项目总价", text)
+
+
 if __name__ == "__main__":
     unittest.main()

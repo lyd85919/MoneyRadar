@@ -86,7 +86,8 @@ def run_collect(
         for name in selected:
             options = config.source(name)
             try:
-                adapter = get_adapter(name, options, client)
+                known = set() if options.get("refresh_details") else storage.known_source_ids(name)
+                adapter = get_adapter(name, options, client, known_source_ids=known)
                 result = adapter.fetch(limit=limit)
             except Exception as exc:  # noqa: BLE001 - 来源之间互相隔离
                 result = SourceResult(
@@ -102,6 +103,28 @@ def run_collect(
         unique, duplicates = dedupe(all_tasks)
         report.duplicates_removed = len(duplicates)
         report.storage_stats = storage.upsert(unique)
+
+        # 采集异常落盘，方便 systemd / 人发现「今天什么都没采到」
+        alerts = [
+            f"{item.source}: {item.status} - {item.message}"
+            for item in report.sources
+            if item.status in (STATUS_FAILED, "unconfigured")
+        ]
+        if not all_tasks:
+            alerts.append("本轮所有来源均未返回数据（可能是改版 / 网络 / 反爬）")
+        if alerts:
+            alert_path = config.output_dir / "runs" / "ALERT.txt"
+            alert_path.parent.mkdir(parents=True, exist_ok=True)
+            alert_path.write_text(
+                f"[{_timestamp()}] MoneyRadar 采集告警\n" + "\n".join(f"- {a}" for a in alerts) + "\n",
+                encoding="utf-8",
+            )
+            report.output_files.append(str(alert_path))
+        else:
+            # 恢复正常时清掉旧告警，避免一直挂着
+            stale = config.output_dir / "runs" / "ALERT.txt"
+            if stale.exists():
+                stale.unlink()
 
         if write_samples:
             stamp = _timestamp()

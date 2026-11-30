@@ -26,12 +26,19 @@ def available_adapters() -> list[str]:
     return list(ADAPTERS.keys())
 
 
-def get_adapter(name: str, options: dict[str, Any], client: HttpClient) -> Adapter:
+def get_adapter(
+    name: str,
+    options: dict[str, Any],
+    client: HttpClient,
+    known_source_ids: set[str] | None = None,
+) -> Adapter:
     try:
         adapter_cls = ADAPTERS[name]
     except KeyError as exc:
         raise KeyError(f"未知的来源：{name}（可用：{', '.join(available_adapters())}）") from exc
-    return adapter_cls(options=options, client=client)
+    return adapter_cls(
+        options=options, client=client, known_source_ids=known_source_ids
+    )
 
 
 __all__ = [

@@ -169,6 +169,36 @@ def _cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_digest(args: argparse.Namespace) -> int:
+    """输出「今天该看的任务」清单。"""
+    from moneyradar.digest import build_digest, render_markdown
+
+    config = _load_config(args.config)
+    with Storage(config.database_path) as storage:
+        digest = build_digest(
+            storage,
+            days=args.days,
+            skill=args.skill,
+            min_budget=args.min_budget,
+            statuses=args.status or None,
+            kinds=args.kind or None,
+            sources=args.source or None,
+            limit=args.limit,
+        )
+    if args.json:
+        output = json.dumps(digest, ensure_ascii=False, indent=2)
+    else:
+        output = render_markdown(digest)
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(output + ("\n" if not output.endswith("\n") else ""), encoding="utf-8")
+        print(f"已生成日报 -> {out_path}（命中 {digest['total']} 条）")
+    else:
+        print(output)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="moneyradar", description="MoneyRadar —— 国内付费任务采集（M0）"
@@ -197,6 +227,18 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--out", default="data/tasks.json", help="输出文件")
     export.add_argument("--source", help="只导出指定来源")
     export.set_defaults(func=_cmd_export)
+
+    digest = subparsers.add_parser("digest", help="生成每日可行动清单")
+    digest.add_argument("--days", type=float, default=1, help="回看窗口天数（默认 1）")
+    digest.add_argument("--skill", help="技能关键词（匹配标签或标题）")
+    digest.add_argument("--min-budget", type=float, help="预算下限（按 budget_max）")
+    digest.add_argument("--status", action="append", help="状态筛选（可重复）")
+    digest.add_argument("--kind", action="append", help="任务类型筛选（可重复）")
+    digest.add_argument("--source", action="append", help="来源筛选（可重复）")
+    digest.add_argument("--limit", type=int, default=100, help="最多列出多少条")
+    digest.add_argument("--out", help="写入文件（默认打印到终端）")
+    digest.add_argument("--json", action="store_true", help="以 JSON 输出")
+    digest.set_defaults(func=_cmd_digest)
 
     return parser
 

@@ -42,7 +42,26 @@ CREATE TABLE IF NOT EXISTS tasks (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_tasks_source_hash ON tasks (source, content_hash);
 CREATE INDEX IF NOT EXISTS idx_tasks_first_seen ON tasks (first_seen_at);
 CREATE INDEX IF NOT EXISTS idx_tasks_source ON tasks (source);
+
+-- 任务变更事件：用于「今天新来了什么 / 什么被关闭了」
+CREATE TABLE IF NOT EXISTS task_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    task_id     INTEGER NOT NULL,
+    source      TEXT NOT NULL,
+    source_id   TEXT NOT NULL,
+    event_type  TEXT NOT NULL,   -- new / status_changed / budget_changed / title_changed
+    old_value   TEXT,
+    new_value   TEXT,
+    detected_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_events_detected ON task_events (detected_at);
+CREATE INDEX IF NOT EXISTS idx_events_task ON task_events (task_id);
 """
+
+EVENT_NEW = "new"
+EVENT_STATUS_CHANGED = "status_changed"
+EVENT_BUDGET_CHANGED = "budget_changed"
+EVENT_TITLE_CHANGED = "title_changed"
 
 
 def _iso(value: datetime | None) -> str | None:
@@ -94,16 +113,73 @@ class Storage:
         self.close()
 
     # ------------------------------------------------------------------
+    def _record_event(
+        self,
+        task_id: int,
+        source: str,
+        source_id: str,
+        event_type: str,
+        old_value: str | None,
+        new_value: str | None,
+        now: str,
+    ) -> None:
+        self._conn.execute(
+            "INSERT INTO task_events "
+            "(task_id, source, source_id, event_type, old_value, new_value, detected_at) "
+            "VALUES (?,?,?,?,?,?,?)",
+            (task_id, source, source_id, event_type, old_value, new_value, now),
+        )
+
+    @staticmethod
+    def _budget_signature(row: Any) -> tuple:
+        return (row["budget_min"], row["budget_max"], row["budget_type"])
+
     def upsert(self, tasks: Iterable[Task]) -> dict[str, int]:
-        """写入任务，返回 ``{"inserted", "updated", "duplicates"}`` 统计。"""
-        stats = {"inserted": 0, "updated": 0, "duplicates": 0}
+        """写入任务，返回统计，并记录变更事件。
+
+        ``{"inserted", "updated", "duplicates", "events"}``
+        """
+        stats = {"inserted": 0, "updated": 0, "duplicates": 0, "events": 0}
         now = _iso(datetime.now(timezone.utc))
         for task in tasks:
             row = self._conn.execute(
-                "SELECT id, seen_count FROM tasks WHERE source = ? AND source_id = ?",
+                "SELECT * FROM tasks WHERE source = ? AND source_id = ?",
                 (task.source, task.source_id),
             ).fetchone()
             if row is not None:
+                # 变更检测：状态 / 预算 / 标题
+                if (row["task_status"] or "未知") != (task.task_status or "未知"):
+                    self._record_event(
+                        row["id"], task.source, task.source_id, EVENT_STATUS_CHANGED,
+                        row["task_status"] or "未知", task.task_status or "未知", now,
+                    )
+                    stats["events"] += 1
+                new_budget = (task.budget_min, task.budget_max, task.budget_type)
+                if self._budget_signature(row) != new_budget:
+                    self._record_event(
+                        row["id"], task.source, task.source_id, EVENT_BUDGET_CHANGED,
+                        json.dumps(
+                            {
+                                "min": row["budget_min"],
+                                "max": row["budget_max"],
+                                "type": row["budget_type"],
+                            },
+                            ensure_ascii=False,
+                        ),
+                        json.dumps(
+                            {"min": task.budget_min, "max": task.budget_max, "type": task.budget_type},
+                            ensure_ascii=False,
+                        ),
+                        now,
+                    )
+                    stats["events"] += 1
+                if (row["title"] or "") != (task.title or ""):
+                    self._record_event(
+                        row["id"], task.source, task.source_id, EVENT_TITLE_CHANGED,
+                        row["title"], task.title, now,
+                    )
+                    stats["events"] += 1
+
                 self._conn.execute(
                     """
                     UPDATE tasks
@@ -151,7 +227,7 @@ class Storage:
                 stats["duplicates"] += 1
                 continue
 
-            self._conn.execute(
+            cursor = self._conn.execute(
                 """
                 INSERT INTO tasks (
                     source, source_id, title, description, budget_min, budget_max,
@@ -185,7 +261,12 @@ class Storage:
                     json.dumps(task.extra, ensure_ascii=False),
                 ),
             )
+            self._record_event(
+                int(cursor.lastrowid), task.source, task.source_id,
+                EVENT_NEW, None, task.task_status or "未知", now,
+            )
             stats["inserted"] += 1
+            stats["events"] += 1
         self._conn.commit()
         return stats
 
@@ -193,6 +274,93 @@ class Storage:
     def count(self) -> int:
         row = self._conn.execute("SELECT COUNT(*) AS c FROM tasks").fetchone()
         return int(row["c"])
+
+    def known_source_ids(self, source: str) -> set[str]:
+        """该来源已入库的 source_id 集合（用于增量补详情）。"""
+        return {
+            str(row["source_id"])
+            for row in self._conn.execute(
+                "SELECT source_id FROM tasks WHERE source = ?", (source,)
+            )
+        }
+
+    # ------------------------------------------------------------------
+    def search(
+        self,
+        since: str | None = None,
+        skill: str | None = None,
+        min_budget: float | None = None,
+        statuses: list[str] | None = None,
+        kinds: list[str] | None = None,
+        sources: list[str] | None = None,
+        limit: int = 200,
+    ) -> list[dict[str, Any]]:
+        """按条件检索任务（供日报 / 筛选使用）。"""
+        clauses: list[str] = []
+        params: list[Any] = []
+        if since:
+            clauses.append("first_seen_at >= ?")
+            params.append(since)
+        if min_budget is not None:
+            clauses.append("budget_max >= ?")
+            params.append(min_budget)
+        if statuses:
+            clauses.append(f"task_status IN ({','.join('?' * len(statuses))})")
+            params.extend(statuses)
+        if kinds:
+            clauses.append(f"task_kind IN ({','.join('?' * len(kinds))})")
+            params.extend(kinds)
+        if sources:
+            clauses.append(f"source IN ({','.join('?' * len(sources))})")
+            params.extend(sources)
+        where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
+        cursor = self._conn.execute(
+            "SELECT * FROM tasks" + where + " ORDER BY first_seen_at DESC, id DESC", params
+        )
+        rows: list[dict[str, Any]] = []
+        needle = (skill or "").strip().lower()
+        for row in cursor:
+            tags = json.loads(row["tags"] or "[]")
+            if needle:
+                haystack = " ".join(tags).lower() + " " + (row["title"] or "").lower()
+                if needle not in haystack:
+                    continue
+            rows.append(
+                {
+                    "source": row["source"],
+                    "source_id": row["source_id"],
+                    "title": row["title"],
+                    "description": row["description"],
+                    "budget_min": row["budget_min"],
+                    "budget_max": row["budget_max"],
+                    "budget_type": row["budget_type"],
+                    "budget_raw": row["budget_raw"],
+                    "published_at": row["published_at"],
+                    "url": row["url"],
+                    "tags": tags,
+                    "task_status": row["task_status"],
+                    "task_kind": row["task_kind"],
+                    "first_seen_at": row["first_seen_at"],
+                }
+            )
+            if len(rows) >= limit:
+                break
+        return rows
+
+    # ------------------------------------------------------------------
+    def events(self, since: str | None = None, limit: int = 500) -> list[dict[str, Any]]:
+        """变更事件（附带任务标题 / 链接，便于直接展示）。"""
+        sql = (
+            "SELECT e.*, t.title, t.url FROM task_events e "
+            "JOIN tasks t ON t.id = e.task_id"
+        )
+        params: list[Any] = []
+        if since:
+            sql += " WHERE e.detected_at >= ?"
+            params.append(since)
+        sql += " ORDER BY e.detected_at DESC, e.id DESC LIMIT ?"
+        params.append(limit)
+        return [dict(row) for row in self._conn.execute(sql, params)]
 
     def tasks(self, source: str | None = None) -> list[dict[str, Any]]:
         """按规格字段导出全部任务。"""

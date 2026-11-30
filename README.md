@@ -9,7 +9,7 @@
 - 已接入来源：V2EX、电鸭社区、猿急送
 - 已停用来源：无界岛（`enabled = false`，公开检索无法定位站点，详见
   [docs/M0-Report.md](docs/M0-Report.md)）
-- 单元测试：36 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
+- 单元测试：47 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
 - 定时采集：systemd user timer，每日 09:20（Asia/Shanghai）
 
 **范围外**：前端、AI 分析、自动投标、付费 API、绕过验证码/登录墙。
@@ -29,6 +29,11 @@ python3 -m venv .venv
 
 # 查看统计（三类任务独立计数、预算口径、外包可承接情况）
 .venv/bin/python -m moneyradar stats --days 7
+
+# 生成「今天该看的任务」清单
+.venv/bin/python -m moneyradar digest --days 1
+.venv/bin/python -m moneyradar digest --days 2 --skill Python --status 可承接 --min-budget 5000
+.venv/bin/python -m moneyradar digest --days 1 --out reports/today.md
 
 # 导出 JSON（只含统一字段）
 .venv/bin/python -m moneyradar export --out data/tasks.json
@@ -53,8 +58,9 @@ MoneyRadar/
 │   ├── budget.py             # 预算抽取 + 口径判定（项目总价/日薪/月薪/年薪/非人民币/未知）
 │   ├── classify.py           # 招聘岗位 / 项目外包 / 社区讨论 分类
 │   ├── dedup.py              # 主键 + 内容 hash 去重
-│   ├── storage.py            # SQLite 持久化、统计、JSON 导出
-│   ├── pipeline.py           # 采集编排（单源失败隔离）
+│   ├── storage.py            # SQLite 持久化、统计、变更事件、JSON 导出
+│   ├── digest.py             # 每日可行动清单（筛选 + Markdown 渲染）
+│   ├── pipeline.py           # 采集编排（单源失败隔离、异常告警）
 │   ├── cli.py                # 统一命令行入口
 │   └── adapters/             # 每个平台一个适配器
 ├── scripts/
@@ -94,6 +100,42 @@ MoneyRadar/
 
 **任务状态为什么大量是「未知」**：只有平台显式给出状态时才判定（猿急送列表页的接单按钮、
 V2EX API 的 `deleted` 字段）。其余情况一律「未知」，不做推断。
+
+## 每日使用
+
+定时任务每天 09:20 采集完后，生成当天清单：
+
+```bash
+.venv/bin/python -m moneyradar digest --days 1 --status 可承接 --min-budget 3000
+```
+
+`digest` 会按「可承接 / 状态未知 / 已关闭」分组，并按预算从高到低排列，
+同时列出窗口内的变更（状态变化、预算变化、标题变化）。
+
+筛选参数：
+
+| 参数 | 说明 |
+|---|---|
+| `--days N` | 回看窗口（默认 1 天） |
+| `--skill X` | 技能关键词，匹配标签或标题（不区分大小写） |
+| `--min-budget N` | 预算下限（按 `budget_max`） |
+| `--status S` | 状态筛选，可重复 |
+| `--kind K` | 任务类型筛选（项目外包 / 招聘岗位 / 社区讨论） |
+| `--source S` | 来源筛选，可重复 |
+| `--out path` | 写入 Markdown 文件 |
+| `--json` | 输出 JSON |
+
+## 变更追踪
+
+数据库新增 `task_events` 表，自动记录：
+
+- `new` —— 首次出现的任务
+- `status_changed` —— 可承接 → 已关闭 等
+- `budget_changed` —— 预算被修改
+- `title_changed` —— 标题被编辑
+
+采集时**只给新任务补详情页**（`known_source_ids`），猿急送的请求量从每轮 64 次降到个位数。
+若需要强制刷新所有详情，在配置中设置 `refresh_details = true`。
 
 ## 定时采集
 

@@ -1,5 +1,5 @@
-# MoneyRadar M0 单元测试结果
-# 生成时间(UTC): 2026-11-30T08:47:44Z
+# MoneyRadar 单元测试结果
+# 生成时间(UTC): 2026-11-30T13:51:15Z
 # Python: Python 3.14.8
 # 命令: .venv/bin/python -m unittest discover -s tests -v
 
@@ -29,6 +29,17 @@ test_tags (test_moneyradar.TestClassify.test_tags) ... ok
 test_cross_source_not_deduplicated (test_moneyradar.TestDedup.test_cross_source_not_deduplicated) ... ok
 test_same_content_different_id_is_duplicate (test_moneyradar.TestDedup.test_same_content_different_id_is_duplicate) ... ok
 test_same_key_is_duplicate (test_moneyradar.TestDedup.test_same_key_is_duplicate) ... ok
+test_counts_by_status (test_moneyradar.TestDigest.test_counts_by_status) ... ok
+test_markdown_rendering (test_moneyradar.TestDigest.test_markdown_rendering) ... ok
+test_min_budget_filter (test_moneyradar.TestDigest.test_min_budget_filter) ... ok
+test_skill_filter (test_moneyradar.TestDigest.test_skill_filter) ... ok
+test_status_filter (test_moneyradar.TestDigest.test_status_filter) ... ok
+test_budget_changed_event (test_moneyradar.TestEvents.test_budget_changed_event) ... ok
+test_known_source_ids (test_moneyradar.TestEvents.test_known_source_ids) ... ok
+test_new_event (test_moneyradar.TestEvents.test_new_event) ... ok
+test_no_event_when_nothing_changed (test_moneyradar.TestEvents.test_no_event_when_nothing_changed) ... ok
+test_status_changed_event (test_moneyradar.TestEvents.test_status_changed_event) ... ok
+test_title_changed_event (test_moneyradar.TestEvents.test_title_changed_event) ... ok
 test_defaults_are_unknown_not_inferred (test_moneyradar.TestModel.test_defaults_are_unknown_not_inferred) ... ok
 test_published_at_normalized_to_utc (test_moneyradar.TestModel.test_published_at_normalized_to_utc) ... ok
 test_record_has_exactly_spec_fields (test_moneyradar.TestModel.test_record_has_exactly_spec_fields) ... ok
@@ -45,6 +56,6 @@ test_absolute_url (test_moneyradar.TestTextUtil.test_absolute_url) ... ok
 test_strip_html (test_moneyradar.TestTextUtil.test_strip_html) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 0.093s
+Ran 47 tests in 0.060s
 
 OK

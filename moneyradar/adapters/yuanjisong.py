@@ -168,6 +168,7 @@ class YuanjisongAdapter(Adapter):
         max_pages = int(self.options.get("max_pages", 3))
         tasks: list[Task] = []
         seen: set[str] = set()
+        enrich_note = ""
 
         for page in range(1, max_pages + 1):
             url = self._page_url(page)
@@ -186,14 +187,26 @@ class YuanjisongAdapter(Adapter):
                 seen.add(task.source_id)
                 tasks.append(task)
 
-        # 详情页补齐发布时间（只抓前 N 条，控制请求量）
+        # 详情页补齐发布时间（默认只补「新任务」，已入库的跳过以降低请求量）
         if self.options.get("fetch_detail", True) and tasks:
-            budget = int(self.options.get("max_detail_fetches", 20))
-            for task in tasks[:budget]:
+            budget = int(self.options.get("max_detail_fetches", 60))
+            refresh = bool(self.options.get("refresh_details", False))
+            pending = [
+                task for task in tasks
+                if refresh or task.source_id not in self.known_source_ids
+            ]
+            enriched = 0
+            for task in pending[:budget]:
                 try:
                     self._enrich_from_detail(task)
+                    enriched += 1
                 except Exception as exc:  # noqa: BLE001
                     result.errors.append(f"详情页 {task.source_id} 抓取失败：{exc}")
+            result.message = (
+                f"共 {len(tasks)} 条需求，补详情 {enriched} 条"
+                f"（跳过已入库 {len(tasks) - len(pending)} 条）"
+            )
+            enrich_note = result.message
 
         if limit is not None:
             tasks = tasks[:limit]
@@ -208,5 +221,5 @@ class YuanjisongAdapter(Adapter):
             result.message = "部分页面/详情抓取失败：" + "；".join(result.errors[:3])
         else:
             result.status = STATUS_OK
-            result.message = f"共 {len(tasks)} 条需求"
+            result.message = enrich_note or f"共 {len(tasks)} 条需求"
         return result.finish()

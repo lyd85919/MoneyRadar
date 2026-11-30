@@ -60,9 +60,16 @@ class Adapter(ABC):
     name: str = "base"
     display_name: str = "基础适配器"
 
-    def __init__(self, options: dict[str, Any], client: HttpClient) -> None:
+    def __init__(
+        self,
+        options: dict[str, Any],
+        client: HttpClient,
+        known_source_ids: set[str] | None = None,
+    ) -> None:
         self.options = options
         self.client = client
+        # 已入库的 source_id：用于「只给新任务补详情」，减少重复请求
+        self.known_source_ids: set[str] = set(known_source_ids or ())
         self._requests_before = client.request_count
 
     # ------------------------------------------------------------------
