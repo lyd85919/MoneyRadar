@@ -214,9 +214,9 @@ RSS 自动探测与列表页回退）。
 
 | 项目 | 值 |
 |---|---|
-| 代码基线 commit | `300bd1e796538bda72d165ed8b32d8cec1931e03` |
+| 代码基线 commit | `36d490c41408be9afe625e421cf38d933a80d2a5` |
 | commit 说明 | `M0.2: 采集器、测试、脱敏样本与 systemd 定时任务` |
-| 提交分支 | `master` |
+| 提交分支 | `main` |
 | 单元测试 | 36 项通过（`docs/test-results.txt`） |
 | 定时任务 | `enabled` + `active`，下次触发 2026-12-01 01:20 UTC（= 09:20 Asia/Shanghai） |
 | Linger | `yes`（注销后仍执行） |
