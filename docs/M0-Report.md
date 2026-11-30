@@ -207,3 +207,20 @@ RSS 自动探测与列表页回退）。
 | 脱敏样本 | `data/samples/{v2ex,eleduck,yuanjisong}.json` + `index.json` |
 | 定时任务 | `deploy/moneyradar-collect.{service,timer}`、`scripts/run_daily.sh` |
 | 运行说明 | `README.md` |
+
+---
+
+## 7. 交付记录
+
+| 项目 | 值 |
+|---|---|
+| 代码基线 commit | `300bd1e796538bda72d165ed8b32d8cec1931e03` |
+| commit 说明 | `M0.2: 采集器、测试、脱敏样本与 systemd 定时任务` |
+| 提交分支 | `master` |
+| 单元测试 | 36 项通过（`docs/test-results.txt`） |
+| 定时任务 | `enabled` + `active`，下次触发 2026-12-01 01:20 UTC（= 09:20 Asia/Shanghai） |
+| Linger | `yes`（注销后仍执行） |
+| 数据基线时间 | 2026-11-30T08:47:37Z |
+
+> 本节的 commit hash 指向「代码基线」提交；报告与统计数据的回填提交紧随其后，
+> 完整历史可用 `git log --oneline` 查看。
