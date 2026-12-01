@@ -1,5 +1,5 @@
 # MoneyRadar 单元测试结果
-# 生成时间(UTC): 2026-12-01T01:43:26Z
+# 生成时间(UTC): 2026-12-01T06:42:08Z
 # Python: Python 3.14.8
 # 命令: .venv/bin/python -m unittest discover -s tests -v
 
@@ -78,12 +78,13 @@ test_record_drops_unknown_keys (test_site.TestSanitize.test_record_drops_unknown
 test_wechat (test_site.TestSanitize.test_wechat) ... ok
 test_empty_state (test_site.TestSiteRender.test_empty_state) ... ok
 test_escapes_quotes_in_title (test_site.TestSiteRender.test_escapes_quotes_in_title) ... ok
+test_has_time_range_filter (test_site.TestSiteRender.test_has_time_range_filter) ... ok
 test_html_is_self_contained (test_site.TestSiteRender.test_html_is_self_contained) ... ok
 test_noindex_by_default (test_site.TestSiteRender.test_noindex_by_default) ... ok
 test_payload_roundtrip (test_site.TestSiteRender.test_payload_roundtrip) ... ok
 test_script_breakout_is_escaped (test_site.TestSiteRender.test_script_breakout_is_escaped) ... ok
 
 ----------------------------------------------------------------------
-Ran 73 tests in 0.322s
+Ran 74 tests in 0.356s
 
 OK

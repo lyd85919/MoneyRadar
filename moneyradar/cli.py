@@ -212,6 +212,12 @@ def _cmd_site(args: argparse.Namespace) -> int:
     out_path.write_text(html, encoding="utf-8")
     size_kb = out_path.stat().st_size / 1024
     print(f"已生成静态页 -> {out_path}（{len(tasks)} 条，{size_kb:.1f} KB）")
+    if args.open:
+        import webbrowser
+
+        url = out_path.resolve().as_uri()
+        print(f"正在打开：{url}")
+        webbrowser.open(url)
     return 0
 
 
@@ -262,6 +268,7 @@ def build_parser() -> argparse.ArgumentParser:
     site.add_argument("--limit", type=int, default=500, help="最多包含多少条")
     site.add_argument("--title", default="MoneyRadar · 付费任务雷达", help="页面标题")
     site.add_argument("--indexable", action="store_true", help="允许搜索引擎收录（默认 noindex）")
+    site.add_argument("--open", action="store_true", help="生成后用默认浏览器打开")
     site.set_defaults(func=_cmd_site)
 
     return parser

@@ -96,7 +96,7 @@ h1 {{ font-size: 22px; margin: 0 0 4px; }}
 .sub {{ color: var(--muted); font-size: 13px; }}
 .controls {{
   max-width: 960px; margin: 12px auto; padding: 0 16px;
-  display: grid; gap: 8px; grid-template-columns: 2fr 1fr 1fr 1fr;
+  display: grid; gap: 8px; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
 }}
 @media (max-width: 720px) {{ .controls {{ grid-template-columns: 1fr 1fr; }} }}
 input, select {{
@@ -138,6 +138,12 @@ footer {{ max-width: 960px; margin: 0 auto 32px; padding: 0 16px; color: var(--m
   <select id="status"><option value="">全部状态</option><option>可承接</option><option>未知</option><option>已关闭</option></select>
   <select id="skill"><option value="">全部技能</option></select>
   <input id="minb" type="number" min="0" step="1000" placeholder="预算下限（元）">
+  <select id="range">
+    <option value="0">全部时间</option>
+    <option value="1">今天</option>
+    <option value="3" selected>近 3 天</option>
+    <option value="7">近 7 天</option>
+  </select>
 </div>
 <div class="counts" id="counts"></div>
 <main id="list"></main>
@@ -152,7 +158,14 @@ const RAW = JSON.parse(document.getElementById('data').textContent);
 document.getElementById('gen').textContent = {json.dumps(generated)};
 
 const $ = (id) => document.getElementById(id);
-const state = {{ q: '', status: '', skill: '', min: 0 }};
+const state = {{ q: '', status: '', skill: '', min: 0, range: 3 }};
+const DAY = 86400000;
+const tsOf = (t) => Date.parse(t.collected_at || t.published_at || '');
+const inRange = (t, days) => {{
+  if (!days) return true;
+  const ts = tsOf(t);
+  return !isNaN(ts) && ts >= Date.now() - days * DAY;
+}};
 
 function esc(s) {{
   return String(s == null ? '' : s)
@@ -170,6 +183,7 @@ function statusClass(s) {{
   return s === '可承接' ? 'open' : (s === '已关闭' ? 'closed' : 'unknown');
 }}
 function matches(t) {{
+  if (!inRange(t, state.range)) return false;
   if (state.status && (t.task_status || '未知') !== state.status) return false;
   if (state.min && (t.budget_max == null || t.budget_max < state.min)) return false;
   if (state.skill && !(t.tags || []).includes(state.skill)) return false;
@@ -183,7 +197,9 @@ function render() {{
   const rows = RAW.filter(matches).sort((a, b) => (b.budget_max || 0) - (a.budget_max || 0));
   const open = rows.filter(t => t.task_status === '可承接').length;
   const closed = rows.filter(t => t.task_status === '已关闭').length;
-  $('counts').textContent = '命中 ' + rows.length + ' 条 · 可承接 ' + open + ' · 已关闭 ' + closed;
+  const newToday = RAW.filter(t => inRange(t, 1)).length;
+  $('counts').textContent = '命中 ' + rows.length + ' 条 · 今日新增 ' + newToday
+    + ' · 可承接 ' + open + ' · 已关闭 ' + closed;
   if (!rows.length) {{
     $('list').innerHTML = '<div class="empty">没有符合条件的任务</div>';
     return;
@@ -215,6 +231,7 @@ $('q').addEventListener('input', e => {{ state.q = e.target.value.trim().toLower
 $('status').addEventListener('change', e => {{ state.status = e.target.value; render(); }});
 $('skill').addEventListener('change', e => {{ state.skill = e.target.value; render(); }});
 $('minb').addEventListener('input', e => {{ state.min = Number(e.target.value) || 0; render(); }});
+$('range').addEventListener('change', e => {{ state.range = Number(e.target.value) || 0; render(); }});
 fillSkills();
 render();
 </script>

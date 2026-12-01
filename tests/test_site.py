@@ -96,6 +96,12 @@ class TestSiteRender(unittest.TestCase):
         self.assertEqual(html.count("</script>"), 2)  # data + 主脚本
         self.assertEqual(self._embedded(html)[0]["title"], "x</script><script>alert(1)</script>")
 
+    def test_has_time_range_filter(self):
+        html = render_html(self._tasks())
+        self.assertIn('id="range"', html)
+        self.assertIn("inRange", html)
+        self.assertIn("今日新增", html)
+
     def test_empty_state(self):
         html = render_html([])
         self.assertIn("没有符合条件的任务", html)

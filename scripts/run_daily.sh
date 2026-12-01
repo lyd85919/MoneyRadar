@@ -29,6 +29,8 @@ run() {
     "$PY" -m moneyradar digest --days 1 --limit 60 --out "$digest_out"
     cp -f "$digest_out" "$RUNS_DIR/digest-latest.md"
     echo "日报已更新：$RUNS_DIR/digest-latest.md"
+    echo "--- site ---"
+    "$PY" -m moneyradar site --out site/index.html
     echo "--- stats ---"
     "$PY" -m moneyradar stats --days 7
 }

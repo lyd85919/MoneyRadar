@@ -9,7 +9,7 @@
 - 已接入来源：V2EX、电鸭社区、猿急送
 - 已停用来源：无界岛（`enabled = false`，公开检索无法定位站点，详见
   [docs/M0-Report.md](docs/M0-Report.md)）
-- 单元测试：73 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
+- 单元测试：74 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
 - 定时采集：systemd user timer，每日 09:20（Asia/Shanghai）
 
 **范围外**：前端、AI 分析、自动投标、付费 API、绕过验证码/登录墙。
@@ -131,18 +131,23 @@ V2EX API 的 `deleted` 字段）。其余情况一律「未知」，不做推断
 | `--out path` | 写入 Markdown 文件 |
 | `--json` | 输出 JSON |
 
-## 静态网页
+## 静态网页（本机使用）
 
 ```bash
-.venv/bin/python -m moneyradar site            # -> site/index.html
+.venv/bin/python -m moneyradar site --open     # 生成并直接打开
+.venv/bin/python -m moneyradar site            # 只生成 -> site/index.html
 ```
 
 产出是**单文件 HTML**：CSS、JS、数据全部内联，不引用任何 CDN / 字体 / 图片，
-可以离线打开，也可以直接上传到任意静态托管。
+可以离线打开，不需要服务器。
+
+`site/` 已加入 `.gitignore`：页面只在本机生成，不会弄脏仓库。
+定时任务每天采集后会自动重建该页面。
 
 页面功能：
 
 - 按「可承接 / 未知 / 已关闭」显示状态标签
+- **时间范围**：今天 / 近 3 天 / 近 7 天 / 全部
 - 搜索标题、标签、描述
 - 按状态、技能、预算下限筛选
 - 按预算从高到低排序
@@ -154,17 +159,15 @@ V2EX API 的 `deleted` 字段）。其余情况一律「未知」，不做推断
 - 描述截断到 400 字
 - 默认 `<meta name="robots" content="noindex,nofollow">`，可用 `--indexable` 关闭
 
-### 发布
+### 如果以后想发布
 
 | 目标 | 做法 |
 |---|---|
-| 本地查看 | 直接双击 `site/index.html` |
-| GitHub Pages | 推送到仓库 → Settings → Pages → Source 选 `main` 分支 `/site` 目录 |
-| 任意静态托管 | 上传 `site/index.html` 即可（无构建、无依赖） |
-| GPT Sites / 平台发布 | 将该文件上传到平台即可；因为是单文件，不依赖外部资源 |
+| 本地查看 | `--open` 或双击 `site/index.html` |
+| GitHub Pages | 临时生成到被跟踪的目录并 push，再在 Settings → Pages 指定目录 |
+| 任意静态托管 | 上传 `site/index.html`（单文件、无依赖） |
 
-> 公开前请确认页面内容可以二次分发。任务正文来自公开页面，页面保留了原始链接，
-> 建议保留 `noindex`，不要在公网页面附带任何联系方式。
+> 公开前请确认页面内容可以二次分发，并保留 `noindex`。
 
 ## 变更追踪
 
