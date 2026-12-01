@@ -199,6 +199,22 @@ def _cmd_digest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_site(args: argparse.Namespace) -> int:
+    """生成单文件静态页。"""
+    from moneyradar.site import collect_site_data, render_html
+
+    config = _load_config(args.config)
+    with Storage(config.database_path) as storage:
+        tasks = collect_site_data(storage, days=args.days, limit=args.limit)
+    html = render_html(tasks, title=args.title, noindex=not args.indexable)
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html, encoding="utf-8")
+    size_kb = out_path.stat().st_size / 1024
+    print(f"已生成静态页 -> {out_path}（{len(tasks)} 条，{size_kb:.1f} KB）")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="moneyradar", description="MoneyRadar —— 国内付费任务采集（M0）"
@@ -239,6 +255,14 @@ def build_parser() -> argparse.ArgumentParser:
     digest.add_argument("--out", help="写入文件（默认打印到终端）")
     digest.add_argument("--json", action="store_true", help="以 JSON 输出")
     digest.set_defaults(func=_cmd_digest)
+
+    site = subparsers.add_parser("site", help="生成单文件静态页")
+    site.add_argument("--out", default="site/index.html", help="输出文件")
+    site.add_argument("--days", type=float, help="只包含最近 N 天的任务（默认全部）")
+    site.add_argument("--limit", type=int, default=500, help="最多包含多少条")
+    site.add_argument("--title", default="MoneyRadar · 付费任务雷达", help="页面标题")
+    site.add_argument("--indexable", action="store_true", help="允许搜索引擎收录（默认 noindex）")
+    site.set_defaults(func=_cmd_site)
 
     return parser
 

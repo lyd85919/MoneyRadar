@@ -1,5 +1,5 @@
 # MoneyRadar 单元测试结果
-# 生成时间(UTC): 2026-11-30T15:29:46Z
+# 生成时间(UTC): 2026-12-01T01:43:26Z
 # Python: Python 3.14.8
 # 命令: .venv/bin/python -m unittest discover -s tests -v
 
@@ -67,8 +67,23 @@ test_update_actually_writes_new_values (test_moneyradar.TestStorage.test_update_
 回归：UPDATE 参数错位曾导致旧记录从未真正更新。 ... ok
 test_absolute_url (test_moneyradar.TestTextUtil.test_absolute_url) ... ok
 test_strip_html (test_moneyradar.TestTextUtil.test_strip_html) ... ok
+test_days_filter (test_site.TestCollectSiteData.test_days_filter) ... ok
+test_returns_sanitized_whitelisted (test_site.TestCollectSiteData.test_returns_sanitized_whitelisted) ... ok
+test_base64_email (test_site.TestSanitize.test_base64_email) ... ok
+test_email (test_site.TestSanitize.test_email) ... ok
+test_long_digits (test_site.TestSanitize.test_long_digits) ... ok
+test_normal_text_untouched (test_site.TestSanitize.test_normal_text_untouched) ... ok
+test_phone (test_site.TestSanitize.test_phone) ... ok
+test_record_drops_unknown_keys (test_site.TestSanitize.test_record_drops_unknown_keys) ... ok
+test_wechat (test_site.TestSanitize.test_wechat) ... ok
+test_empty_state (test_site.TestSiteRender.test_empty_state) ... ok
+test_escapes_quotes_in_title (test_site.TestSiteRender.test_escapes_quotes_in_title) ... ok
+test_html_is_self_contained (test_site.TestSiteRender.test_html_is_self_contained) ... ok
+test_noindex_by_default (test_site.TestSiteRender.test_noindex_by_default) ... ok
+test_payload_roundtrip (test_site.TestSiteRender.test_payload_roundtrip) ... ok
+test_script_breakout_is_escaped (test_site.TestSiteRender.test_script_breakout_is_escaped) ... ok
 
 ----------------------------------------------------------------------
-Ran 58 tests in 0.390s
+Ran 73 tests in 0.322s
 
 OK

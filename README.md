@@ -9,7 +9,7 @@
 - 已接入来源：V2EX、电鸭社区、猿急送
 - 已停用来源：无界岛（`enabled = false`，公开检索无法定位站点，详见
   [docs/M0-Report.md](docs/M0-Report.md)）
-- 单元测试：58 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
+- 单元测试：73 项全部通过（见 [docs/test-results.txt](docs/test-results.txt)）
 - 定时采集：systemd user timer，每日 09:20（Asia/Shanghai）
 
 **范围外**：前端、AI 分析、自动投标、付费 API、绕过验证码/登录墙。
@@ -35,6 +35,10 @@ python3 -m venv .venv
 .venv/bin/python -m moneyradar digest --days 2 --skill Python --status 可承接 --min-budget 5000
 .venv/bin/python -m moneyradar digest --days 1 --out reports/today.md
 
+# 生成单文件静态网页（默认 site/index.html）
+.venv/bin/python -m moneyradar site
+.venv/bin/python -m moneyradar site --days 7 --out site/index.html
+
 # 导出 JSON（只含统一字段）
 .venv/bin/python -m moneyradar export --out data/tasks.json
 
@@ -59,7 +63,9 @@ MoneyRadar/
 │   ├── classify.py           # 招聘岗位 / 项目外包 / 社区讨论 分类
 │   ├── dedup.py              # 主键 + 内容 hash 去重
 │   ├── storage.py            # SQLite 持久化、统计、变更事件、JSON 导出
+│   ├── sanitize.py           # 脱敏 + 公开字段白名单
 │   ├── digest.py             # 每日可行动清单（筛选 + Markdown 渲染）
+│   ├── site.py               # 单文件静态页生成
 │   ├── pipeline.py           # 采集编排（单源失败隔离、异常告警）
 │   ├── cli.py                # 统一命令行入口
 │   └── adapters/             # 每个平台一个适配器
@@ -124,6 +130,41 @@ V2EX API 的 `deleted` 字段）。其余情况一律「未知」，不做推断
 | `--source S` | 来源筛选，可重复 |
 | `--out path` | 写入 Markdown 文件 |
 | `--json` | 输出 JSON |
+
+## 静态网页
+
+```bash
+.venv/bin/python -m moneyradar site            # -> site/index.html
+```
+
+产出是**单文件 HTML**：CSS、JS、数据全部内联，不引用任何 CDN / 字体 / 图片，
+可以离线打开，也可以直接上传到任意静态托管。
+
+页面功能：
+
+- 按「可承接 / 未知 / 已关闭」显示状态标签
+- 搜索标题、标签、描述
+- 按状态、技能、预算下限筛选
+- 按预算从高到低排序
+
+安全性：
+
+- 只输出白名单字段（见 `moneyradar/sanitize.py` 的 `PUBLIC_FIELDS`）
+- 邮箱（含 base64 编码邮箱）、手机号、微信/QQ 账号自动脱敏
+- 描述截断到 400 字
+- 默认 `<meta name="robots" content="noindex,nofollow">`，可用 `--indexable` 关闭
+
+### 发布
+
+| 目标 | 做法 |
+|---|---|
+| 本地查看 | 直接双击 `site/index.html` |
+| GitHub Pages | 推送到仓库 → Settings → Pages → Source 选 `main` 分支 `/site` 目录 |
+| 任意静态托管 | 上传 `site/index.html` 即可（无构建、无依赖） |
+| GPT Sites / 平台发布 | 将该文件上传到平台即可；因为是单文件，不依赖外部资源 |
+
+> 公开前请确认页面内容可以二次分发。任务正文来自公开页面，页面保留了原始链接，
+> 建议保留 `noindex`，不要在公网页面附带任何联系方式。
 
 ## 变更追踪
 

@@ -341,6 +341,7 @@ class Storage:
                     "task_status": row["task_status"],
                     "task_kind": row["task_kind"],
                     "first_seen_at": row["first_seen_at"],
+                    "collected_at": row["collected_at"],
                 }
             )
             if len(rows) >= limit:

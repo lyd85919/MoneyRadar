@@ -19,9 +19,7 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import json
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,60 +28,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from moneyradar.config import Config  # noqa: E402
+from moneyradar.sanitize import sanitize_record, sanitize_text  # noqa: E402
 from moneyradar.storage import Storage  # noqa: E402
 
-EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-PHONE_CN_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
-QQ_RE = re.compile(r"(?:QQ|qq|扣扣)\s*[:：]?\s*\d{5,12}")
-WECHAT_RE = re.compile(
-    r"(?:微信|wechat|WeChat|WeChat|vx|VX|v信)\s*(?:号)?\s*[:：]?\s*[A-Za-z0-9_-]{5,32}"
-)
-# 候选 base64 片段（长度 >= 20，避免误伤普通单词）
-BASE64_RE = re.compile(r"[A-Za-z0-9+/]{20,}={0,2}")
-# 连续 11 位以上数字（可能是账号 / 身份证片段）
-LONG_DIGITS_RE = re.compile(r"(?<!\d)\d{11,}(?!\d)")
-
-SANITIZERS = (
-    (EMAIL_RE, "[已脱敏:邮箱]"),
-    (PHONE_CN_RE, "[已脱敏:手机号]"),
-    (QQ_RE, "[已脱敏:QQ]"),
-    (WECHAT_RE, "[已脱敏:微信]"),
-    (LONG_DIGITS_RE, "[已脱敏:长数字]"),
-)
-
-
-def _mask_base64_email(text: str) -> str:
-    """把 base64 编码的邮箱替换掉（原文里常见 `eGl1...=` 这种写法）。"""
-
-    def repl(match: re.Match[str]) -> str:
-        token = match.group(0)
-        try:
-            padded = token + "=" * (-len(token) % 4)
-            decoded = base64.b64decode(padded, validate=True)
-            if b"@" in decoded and all(32 <= byte < 127 for byte in decoded):
-                return "[已脱敏:编码邮箱]"
-        except Exception:  # noqa: BLE001 - 不是 base64 就原样保留
-            pass
-        return token
-
-    return BASE64_RE.sub(repl, text)
-
-
-def sanitize(value: str | None) -> str | None:
-    if not value:
-        return value
-    text = _mask_base64_email(value)
-    for pattern, replacement in SANITIZERS:
-        text = pattern.sub(replacement, text)
-    return text
-
-
-def sanitize_record(record: dict) -> dict:
-    record = dict(record)
-    record["title"] = sanitize(record.get("title"))
-    record["description"] = sanitize(record.get("description"))
-    record["budget_raw"] = sanitize(record.get("budget_raw"))
-    return record
+# 兼容旧调用名
+sanitize = sanitize_text
 
 
 def main(argv: list[str] | None = None) -> int:
